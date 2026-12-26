@@ -25,6 +25,7 @@ const cell=(la,lo)=>Math.round(gy(la))*G.gw+Math.round(gx(lo));
 function slopeAt(la,lo){const e=60/DEG,f=e/KX,a=(elev(la,lo+f)-elev(la,lo-f))/120,b=(elev(la+e,lo)-elev(la-e,lo))/120;return{deg:Math.atan(Math.hypot(a,b))*180/Math.PI,dir:(Math.atan2(-a,-b)*180/Math.PI+360)%360}}
 function tpi(la,lo){let s=0;for(let k=0;k<12;k++){const t=k/12*6.283;s+=elev(la+Math.cos(t)*450/DEG,lo+Math.sin(t)*450/DEG/KX)}return elev(la,lo)-s/12}
 function nearestWater(la,lo){let b=null;for(const r of G.water)for(let i=1;i<r.p.length;i++){const[ax,ay]=r.p[i-1],[bx,by]=r.p[i],dx=(bx-ax)*KX,dy=by-ay,px=(lo-ax)*KX,py=la-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,(px*dx+py*dy)/L)):0,d=Math.hypot(px-t*dx,py-t*dy)*DEG;if(!b||d<b.d)b={d,n:r.n,dry:r.dry,river:r.c,la:ay+(by-ay)*t,lo:ax+(bx-ax)*t}}return b}
+function nearestRoad(la,lo){let b=null;for(const r of G.roads)if(r.n)for(let i=1;i<r.p.length;i++){const[ax,ay]=r.p[i-1],[bx,by]=r.p[i];if(Math.min(ay,by)-la>.004||la-Math.max(ay,by)>.004||Math.min(ax,bx)-lo>.006||lo-Math.max(ax,bx)>.006)continue;const dx=(bx-ax)*KX,dy=by-ay,px=(lo-ax)*KX,py=la-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,(px*dx+py*dy)/L)):0,d=Math.hypot(px-t*dx,py-t*dy)*DEG;if(!b||d<b.d)b={d,n:r.n,c:r.c}}return b}
 const nearestPoi=(la,lo,ks,n=1)=>G.pois.filter(p=>ks.includes(p.k)).map(p=>({...p,d:dist(la,lo,p.la,p.lo)})).sort((a,b)=>a.d-b.d).slice(0,n);
 const bearing=(a,b,c,d)=>(Math.atan2((d-b)*KX,c-a)*180/Math.PI+360)%360;
 const DIR=['north','northeast','east','southeast','south','southwest','west','northwest'];const dirName=x=>DIR[Math.round(x/45)%8];
