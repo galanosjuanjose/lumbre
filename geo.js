@@ -20,7 +20,10 @@ function rasters(){const w=G.gw,h=G.gh,cx=(G.E-G.W)*KX*DEG/(w-1),cy=(G.N-G.S)*DE
   for(const p of ls)for(let i=1;i<p.length;i++){const a=gx(p[i-1][0]),b=gy(p[i-1][1]),c=gx(p[i][0]),d=gy(p[i][1]),n=Math.max(1,Math.ceil(Math.max(Math.abs(c-a),Math.abs(d-b))*1.5));for(let t=0;t<=n;t++){const x=Math.round(a+(c-a)*t/n),y=Math.round(b+(d-b)*t/n);if(x>=0&&y>=0&&x<w&&y<h)D[y*w+x]=0}}
   const c2=Math.hypot(cx,cy);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x;if(x)D[k]=Math.min(D[k],D[k-1]+cx);if(y){D[k]=Math.min(D[k],D[k-w]+cy);if(x)D[k]=Math.min(D[k],D[k-w-1]+c2);if(x<w-1)D[k]=Math.min(D[k],D[k-w+1]+c2)}}
   for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const k=y*w+x;if(x<w-1)D[k]=Math.min(D[k],D[k+1]+cx);if(y<h-1){D[k]=Math.min(D[k],D[k+w]+cy);if(x)D[k]=Math.min(D[k],D[k+w-1]+c2);if(x<w-1)D[k]=Math.min(D[k],D[k+w+1]+c2)}}return D};
- G.dW=field([...G.water.map(r=>r.p),...G.areas]);G.dP=field(G.roads.map(r=>r.p))}
+ G.dW=field([...G.water.map(r=>r.p),...G.areas]);
+ // a lake is water all the way across, not only at its shore
+ for(let y=0;y<h;y++){const la=G.N-(y+.013)/(h-1)*(G.N-G.S),X=[];for(const r of G.areas)for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>la)!==(yj>la))X.push(gx((xj-xi)*(la-yi)/(yj-yi)+xi))}X.sort((p,q)=>p-q);for(let i=1;i<X.length;i+=2)for(let x=Math.max(0,Math.ceil(X[i-1]));x<=Math.min(w-1,X[i]);x++)G.dW[y*w+x]=0}
+G.dP=field(G.roads.map(r=>r.p))}
 const cell=(la,lo)=>Math.round(gy(la))*G.gw+Math.round(gx(lo));
 function slopeAt(la,lo){const e=60/DEG,f=e/KX,a=(elev(la,lo+f)-elev(la,lo-f))/120,b=(elev(la+e,lo)-elev(la-e,lo))/120;return{deg:Math.atan(Math.hypot(a,b))*180/Math.PI,dir:(Math.atan2(-a,-b)*180/Math.PI+360)%360}}
 function tpi(la,lo){let s=0;for(let k=0;k<12;k++){const t=k/12*6.283;s+=elev(la+Math.cos(t)*450/DEG,lo+Math.sin(t)*450/DEG/KX)}return elev(la,lo)-s/12}
@@ -31,7 +34,7 @@ const bearing=(a,b,c,d)=>(Math.atan2((d-b)*KX,c-a)*180/Math.PI+360)%360;
 const DIR=['north','northeast','east','southeast','south','southwest','west','northwest'];const dirName=x=>DIR[Math.round(x/45)%8];
 // ---- routing on mapped roads and paths, time from slope (Tobler), 25% slower for a pack
 function graph(){if(G.nodes)return;const id=new Map(),N=[],A=[];const nd=(lo,la)=>{const k=Math.round(lo*1e5)+'_'+Math.round(la*1e5);let i=id.get(k);if(i===undefined){i=N.length;id.set(k,i);N.push([la,lo,elev(la,lo)]);A.push([])}return i};
- for(const r of G.roads)for(let i=1;i<r.p.length;i++){const[a,b]=r.p[i-1],[c,d]=r.p[i],L=dist(b,a,d,c),n=Math.max(1,Math.ceil(L/90));let u=nd(a,b);for(let t=1;t<=n;t++){const v=t===n?nd(c,d):nd(a+(c-a)*t/n,b+(d-b)*t/n);if(u!==v){const l=Math.max(1,L/n);A[u].push([v,l]);A[v].push([u,l])}u=v}}
+ for(const r of G.roads)for(let i=1;i<r.p.length;i++){const[a,b]=r.p[i-1],[c,d]=r.p[i],L=dist(b,a,d,c),n=Math.max(1,Math.ceil(L/(AR.step||90)));let u=nd(a,b);for(let t=1;t<=n;t++){const v=t===n?nd(c,d):nd(a+(c-a)*t/n,b+(d-b)*t/n);if(u!==v){const l=Math.max(1,L/n);A[u].push([v,l]);A[v].push([u,l])}u=v}}
  G.nodes=N;G.adj=A;
  // size of the connected network each point belongs to: a stray piece of path must not become the start of a route
  const c=new Int32Array(N.length);for(let i=0;i<N.length;i++){if(c[i])continue;const q=[i];c[i]=-1;for(let k=0;k<q.length;k++)for(const[j]of A[q[k]])if(!c[j]){c[j]=-1;q.push(j)}for(const k of q)c[k]=q.length}G.big=c}
