@@ -14,5 +14,7 @@ const inArea=x=>x.ar?x.ar.includes(AR.id):!AR.own; // things with no area tag be
  {const ids=new Set(INTENTS.map(i=>i.id));for(const k in KEEPER)if(!ids.has(k)&&k!=='lost0'&&k!=='unsure')delete KEEPER[k]}
  Object.assign(WHYS,AR.why||{});if(AR.rid)RIDDLES.splice(-AR.rid.length,AR.rid.length,...AR.rid);
  if(AR.lore)LORE.splice(0,LORE.length,...AR.lore);if(AR.tales)TALES.splice(0,TALES.length,...AR.tales);
+ for(const s of SND){const v=s[AR.cc];if(v&&typeof v==='object'){const{c0,...o}=v;Object.assign(s,o);if(c0)s.c[0].splice(1,2,...c0)}} // the same animal with its local name and habits
+ if(AR.dn)DANGER.push(...AR.dn);
  if(AR.em!=='112')for(const i of INTENTS)i.ask=i.ask.replace(/\b112\b/g,AR.em);
  if(AR.sub){const f=t=>AR.sub.reduce((a,[r,v])=>a.replace(r,v),t);for(const o of[LESSONS,TRICKS,GOALS,INTENTS,PHASE,KLINE,CHAT])deep(o,f)}})();
