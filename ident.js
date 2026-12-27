@@ -1,6 +1,8 @@
 // Photo ID that runs on the phone. Image model: BioCLIP (MIT). The small "head" on top was trained once per country, on the plants of its areas.
 const ID={ses:null,head:null};const AIC='lumbre-ai-1';
 const AIF=['ai/ort.wasm.min.js','ai/ort-wasm-simd-threaded.mjs','ai/ort-wasm-simd-threaded.wasm','ai/bioclip_q.onnx'];
+// a part of his brain that did not load (a phone short of memory) gets more tries: after 15 seconds, 30, 60, up to 5 minutes
+function aiFail(o){o.off=true;o.p=null;o.fl=(o.fl||0)+1;setTimeout(()=>{o.off=false},Math.min(15e3*2**(o.fl-1),3e5))}
 async function aiReady(F=AIF){if(!('caches'in window))return false;const c=await caches.open(AIC);for(const f of F)if(!await c.match(f))return false;return true}
 async function aiDownload(cb,F=AIF,tot=105e6){const c=await caches.open(AIC);let got=0;for(const f of F){if(await c.match(f)){continue}const r=await fetch(f);if(!r.ok)throw Error('Could not download '+f);const h=r.headers.get('content-type')||'',rd=r.body.getReader(),parts=[];for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;cb(Math.min(.99,got/tot))}
   await c.put(f,new Response(new Blob(parts),{headers:{'content-type':f.endsWith('js')?'text/javascript':f.endsWith('wasm')?'application/wasm':h||'application/octet-stream'}}))}cb(1);navigator.storage?.persist?.()}

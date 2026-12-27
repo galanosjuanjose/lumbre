@@ -199,7 +199,7 @@ const LESSONS=[
  ['Think','When did you last know where you were? How long ago? Up or down since then?'],
  ['Check','Phone GPS works with no signal. Open the map here. No fix under trees? Move to open sky and wait a few minutes. Your Garmin shows coordinates too: type them in the map.'],
  ['Plan','Look at the options and their times. Add up daylight, water, energy and injuries. Going back the way you came is often the best route.'],
- ['Sun','It rises around east and sets around west. At midday it is south. In Spain midday by the sun is around 13:30 to 14:30 on the clock.'],
+ ['Sun','It rises around east and sets around west. At midday it is south. In Spain midday by the sun falls between 12:30 and 14:45 on the clock: later in the west and in summer.'],
  ['North Star','Find the Big Dipper. Take the two stars at the end of the cup, and go five times that distance. That star is north.'],
  ['Do not follow a stream blindly','Here streams drop into cliffs and pools. Follow a path, a track or a wall when you can.'],
  ['Dark, fog or cliffs?','Stay. Most bad falls happen when people push on at night.']],
