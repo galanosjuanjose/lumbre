@@ -17,7 +17,7 @@ ACT.tour=async()=>{S.tips={};save();await tour(1);go('hearth')};
 // ---------- one tip per screen, the first time only
 const TIPS={map:'This map works with no signal. Tap any spot to read it: height, water, the closest road, and if you can sleep there. <b>Position</b> puts you on it.',
  ident:'Take a photo of one leaf, flower or fruit. You get its best guesses and the points to check on each one. For animals, use <b>What’s that sound?</b> on the Hearth.',
- learn:'Short lessons with a small quiz at the end. Tell me what you carry in <b>My pack</b> and the lessons will use it.',
+ learn:'Short lessons, three quiz levels each, and the endless Night watch. Tell me what you carry in <b>My pack</b> and the lessons will use it.',
  sos:'For when something goes wrong, and to practice before it does. Red calls for help. <b>I have a problem</b> asks a few questions and puts your options in order.',
  sound:'Two ways: describe the noise in your own words, or let the phone listen. You get two animals to compare, with real recordings.',
  talk:'Write like you talk. Say what is going on, and he asks what he needs. The buttons under his answers go deeper.',
@@ -29,7 +29,7 @@ function tipFor(k,box,after){if(!TIPS[k]||!S.tour)return;S.tips??={};if(S.tips[k
 ACT.tipok=(a,b)=>{tipOn='';b.closest('.tip').remove()};
 // ---------- the first box of the Hearth: what is missing before you lose signal, or an invitation to see the cards
 async function startBox(){const e=$('#stb');if(!e)return;if(!S.tour){e.innerHTML=`<div class="box good"><div class="row">${ico('star',36)}<div class="g"><h2>What does Lumbre do?</h2><p>Three short cards. It takes a minute.</p></div></div><div class="wrap" style="margin-top:8px">${btn('tour','Show me','','go')}${btn('notour','No, thanks','','')}</div></div>`;return}
- if(S.offno)return;const ok=(await Promise.all([AIF,TKF,SNF].map(f=>aiReady(f).catch(()=>false)))).every(Boolean);if(ok||!e.isConnected)return;
+ if(S.offno)return;const ok=(await Promise.all([AIF,TKF,...(typeof SNF==="undefined"?[]:[SNF])].map(f=>aiReady(f).catch(()=>false)))).every(Boolean);if(ok||!e.isConnected)return;
  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent);
  e.innerHTML=`<div class="box good"><div class="row">${ico('chest',36)}<div class="g"><h2>Get it ready for no signal</h2>${ios&&!app?'<p>First put it on your home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>. Open it from that icon and download it there.</p>':'<p>The map and the guide save themselves. The photo check, Brais and the ear are one download of about 160 MB. Use Wi-Fi.</p>'}</div></div><div class="wrap" style="margin-top:8px">${ios&&!app?'':btn('set','Download','','go')}${btn('offno','Not now','','')}</div></div>`}
 ACT.notour=()=>{S.tour=1;save();startBox()};ACT.offno=()=>{S.offno=1;save();$('#stb').innerHTML=''};

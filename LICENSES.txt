@@ -10,6 +10,10 @@ Knot pictures (knots/), from Wikimedia Commons, resized:
   bowline: Jazzmanian, public domain. halfhitch: public domain. trucker: Cobanyastigi, CC0. prusik: Bibliotheque nationale de France, CC0.
   tautline: David J. Fred, CC BY-SA 2.5, https://creativecommons.org/licenses/by-sa/2.5/
   eight: Wikimedia Commons, CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+Bowline film (clips/bowline.mp4): "Noeud chaise.webm" by Voulet2, Wikimedia Commons, CC BY-SA 4.0, cut, made smaller and without sound. The changed film has the same license.
+  https://creativecommons.org/licenses/by-sa/4.0/
+All other little films in the lessons are drawings made for this app.
+Books and web pages named as sources: only facts were used, in new words. No text was copied. Old survival and woodcraft books (public domain) are linked at Project Gutenberg and the Internet Archive.
 Photo model (ai/bioclip_q.onnx): BioCLIP, Imageomics Institute, converted and made smaller. License below.
 Sound model (ai/perch_q.onnx): Google Perch v2, Apache 2.0, converted and made smaller. License below.
 Language model (ai/talk_q.onnx): sentence-transformers paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0, cut down and made smaller. License below.

@@ -156,4 +156,4 @@ const RULES=[
  ['Portugal has other rules','Across the border is Peneda-Gerês. Overnight stays there are limited. Ask ICNF.'],
  ['Park office, Lobios','988 788 761 · parque.natural.xures@xunta.gal']
 ];
-const TITLES=[[0,'Wanderer'],[60,'Ember Keeper'],[160,'Moss Reader'],[320,'Water Finder'],[540,'Path Warden'],[820,'Stash Smith'],[1200,'Night Walker'],[1700,'Mountain Elder']];
+const TITLES=[[0,'Wanderer'],[60,'Ember Keeper'],[160,'Moss Reader'],[320,'Water Finder'],[540,'Path Warden'],[820,'Stash Smith'],[1200,'Night Walker'],[1700,'Mountain Elder'],[2300,'Keeper of the Old Fire'],[3000,'Legend of the Pass']];
