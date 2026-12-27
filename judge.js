@@ -2,7 +2,7 @@
 // The old rules and the book each bring what they would say. The judge picks, or admits that nothing fits.
 // The model is an open one (mmarco-mMiniLMv2, Apache 2.0), cut to the words the app knows and trained on thousands of written messages.
 const JG={ses:null,p:null,off:false,d:null},JGF=['ai/judge_q.onnx'],JGK=12,BRF=[...TKF,...JGF];
-async function jgLoad(){if(JG.ses)return true;if(JG.off||!TK.ses)return false;return JG.p??=(async()=>{try{if(!await aiReady(JGF))return JG.p=null,false;const c=await(await caches.open(AIC)).match(JGF[0]);JG.d=await getJ('data/judge.json');JG.ses=await ort.InferenceSession.create(new Uint8Array(await c.arrayBuffer()),{executionProviders:['wasm']});return true}catch(e){aiFail(JG);setTimeout(()=>{throw e});return false}})()}
+async function jgLoad(){if(JG.ses)return true;if(JG.off)return false;return JG.p??=(async()=>{try{if(!await aiReady(JGF)||!await talkLoad())return JG.p=null,false;const c=await(await caches.open(AIC)).match(JGF[0]);JG.d=await getJ('data/judge.json');JG.ses=await ort.InferenceSession.create(new Uint8Array(await c.arrayBuffer()),{executionProviders:['wasm']});return true}catch(e){aiFail(JG);setTimeout(()=>{throw e});return false}})()}
 const JGP=new Map(),jgPc=(s,n)=>{const k=n+'|'+s;let r=JGP.get(k);if(!r){r=pieces(s.toLowerCase().replace(/\s+/g,' ').trim(),TK.voc).slice(1,-1).slice(0,n);if(JGP.size>4000)JGP.clear();JGP.set(k,r)}return r};
 const jgCut=(s,n)=>s.trim().split(/\s+/).slice(0,n).join(' ');
 // what is on the screen, as plain words, without its buttons
