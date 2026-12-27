@@ -1,7 +1,7 @@
 // What the talking guide understands. ask: ways people say it (English | Spanish). It never invents an answer: it shows checked cards.
 Object.assign(SOURCES,{
  tick:['NHS: Lyme disease and ticks','https://www.nhs.uk/conditions/lyme-disease/'],
- cpr:['NHS: how to do CPR','https://www.nhs.uk/tests-and-treatments/first-aid/cpr/'],
+ cpr:['St John Ambulance: adult CPR','https://www.sja.org.uk/first-aid-advice/cpr/'],
  l024:['Ministerio de Sanidad: Línea 024','https://www.sanidad.gob.es/linea024/home.htm'],
  burn:['Protección Civil advice on wildfires (Euronews)','https://es.euronews.com/my-europe/2026/07/10/que-hacer-si-te-sorprende-un-incendio-forestal-las-claves-para-salir-con-vida'],
  river:['Washington Trails Association: water crossings','https://www.wta.org/go-outside/trail-smarts/navigating-water-crossings']

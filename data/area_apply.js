@@ -17,4 +17,4 @@ const inArea=x=>x.ar?x.ar.includes(AR.id):!AR.own; // things with no area tag be
  for(const s of SND){const v=s[AR.cc];if(v&&typeof v==='object'){const{c0,...o}=v;Object.assign(s,o);if(c0)s.c[0].splice(1,2,...c0)}} // the same animal with its local name and habits
  if(AR.dn)DANGER.push(...AR.dn);
  if(AR.em!=='112')for(const i of INTENTS)i.ask=i.ask.replace(/\b112\b/g,AR.em);
- if(AR.sub){const f=t=>AR.sub.reduce((a,[r,v])=>a.replace(r,v),t);for(const o of[LESSONS,TRICKS,GOALS,INTENTS,PHASE,KLINE,CHAT])deep(o,f)}})();
+ if(AR.sub){const f=t=>AR.sub.reduce((a,[r,v])=>a.replace(r,v),t);for(const o of[LESSONS,FIRST,TRICKS,GOALS,INTENTS,PHASE,KLINE,CHAT])deep(o,f)}})();

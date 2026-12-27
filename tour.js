@@ -18,7 +18,7 @@ ACT.tour=async()=>{S.tips={};save();await tour(1);go('hearth')};
 const TIPS={map:'This map works with no signal. Tap any spot to read it: height, water, the closest road, and if you can sleep there. <b>Position</b> puts you on it.',
  ident:'Take a photo of one leaf, flower or fruit. You get its best guesses and the points to check on each one. For animals, use <b>What’s that sound?</b> on the Hearth.',
  learn:'Short lessons, three quiz levels each, and the endless Night watch. Tell me what you carry in <b>My pack</b> and the lessons will use it.',
- sos:'For when something goes wrong, and to practice before it does. Red calls for help. <b>I have a problem</b> asks a few questions and puts your options in order.',
+ sos:'For when something goes wrong, and to practice before it does. Somebody hurt? Tap what you see and get short steps. Nobody hurt? A few questions put your options in order.',
  sound:'Two ways: describe the noise in your own words, or let the phone listen. You get two animals to compare, with real recordings.',
  talk:'Write like you talk. Say what is going on, and he asks what he needs. The buttons under his answers go deeper.',
  pack:'Tap what you have on you, also the silly things. Lumbre shows what each one can do in an emergency.',

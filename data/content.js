@@ -9,6 +9,13 @@ const SOURCES={
  sos:['Alpine distress signal','https://en.wikipedia.org/wiki/Alpine_distress_signal'],
  rhs:['RHS: potentially harmful plants','https://www.rhs.org.uk/prevention-protection/potentially-harmful-garden-plants'],
  wiki:['Wikipedia species page','https://en.wikipedia.org/wiki/'],
+ sjacpr:['St John Ambulance: adult CPR','https://www.sja.org.uk/first-aid-advice/cpr/'],
+ sjadrown:['St John Ambulance: drowning','https://www.sja.org.uk/first-aid-advice/drowning/'],
+ sjableed:['St John Ambulance: life-threatening bleed','https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/'],
+ sjaspine:['St John Ambulance: spinal injury','https://www.sja.org.uk/first-aid-advice/spinal-injury/'],
+ sjachoke:['St John Ambulance: choking','https://www.sja.org.uk/first-aid-advice/choking/'],
+ mlpbl:['MedlinePlus: bleeding','https://medlineplus.gov/ency/article/000045.htm'],
+ mlppois:['MedlinePlus: poisoning, first aid','https://medlineplus.gov/ency/article/007579.htm'],
  trad:['Common field knowledge. Not confirmed against an official source.','']
 };
 // k: food | use | water | danger.  m: months when it is useful (or when to watch for it)
@@ -66,6 +73,87 @@ const PLANTS=[
 ];
 const KIND={food:['Food','#e0a13c'],use:['Useful','#8fb35a'],water:['Water sign','#58aed0'],danger:['Dangerous','#e2574c']};
 
+// The fast cards of the Survive screen. b: button, s: steps [what, how], x: other cases, no: do not, go: opens another card, les: step of the lesson with what changes in this area.
+const FIRST=[
+{id:'breath',b:'Not breathing',t:'Not breathing, or only gasps',film:'cpr',s:[
+ ['Check, 10 seconds','Shout and shake the shoulders. No answer: head back, chin up, watch the chest.'],
+ ['Call 112, phone on speaker','Gasping now and then is not breathing.'],
+ ['Hands in the middle of the chest','On their back, on hard ground. Heel of one hand, the other hand on top, arms straight.'],
+ ['Push hard and fast','5 to 6 cm deep, about two pushes every second. Let the chest come back up each time.'],
+ ['Do not stop','Go on until help takes over or they breathe normally. Two of you? Swap every 2 minutes.']],
+ x:[['Out of the water?','Five breaths first: nose closed, mouth over mouth, until the chest rises. Then 30 pushes, 2 breaths, and again.'],['They breathe but do not wake up?','Roll them onto their side, head back a little, so the mouth can drain. Call, and keep watching the chest.'],['A bad fall before?','Do not tilt the head back. Hold it still and lift the jaw. If they do not breathe, pushing comes first.']],src:['sjacpr','sjadrown','sjaspine']},
+{id:'bleed',b:'Heavy bleeding',t:'Heavy bleeding',film:'press',s:[
+ ['Press on it now','Hard, with a cloth or your bare hand. Do not lift it to look.'],
+ ['Call 112, phone on speaker','If there are two of you, the other one calls.'],
+ ['Blood comes through?','Another cloth on top. Keep pressing.'],
+ ['An arm or a leg, and it does not stop?','Tourniquet: a wide, strong band 5 to 7 cm above the wound, not on a joint. Twist it tight with a stick until the bleeding stops.'],
+ ['Write down the time','Do not loosen it. Keep them lying down and warm.']],
+ x:[['Something stuck in it?','Leave it in. Press around it, and put rolled cloth on both sides.']],src:['sjableed','mlpbl']},
+{id:'choke',b:'Choking',t:'Choking',s:[
+ ['Can they cough?','Let them cough.'],
+ ['No air, no voice: five hits','Bend them forward. Heel of your hand, hard, between the shoulder blades.'],
+ ['Still stuck: five pulls','Stand behind. Fist just above the belly button, the other hand over it, pull in and up.'],
+ ['Still stuck: call 112','Phone on speaker. Go on, five hits and five pulls.'],
+ ['They pass out?','Lay them down and push on the chest.','breath']],
+ no:'No belly pulls on a baby under one year or a pregnant woman.',x:[['A baby?','Face down along your thigh, head low. Up to five firm hits on the back.']],src:['sjachoke','choke']},
+{id:'chest',b:'Chest pain',t:'Chest pain',i:'Tight or squeezing. It can go to the arm, the neck or the jaw, with sweat, short breath or feeling sick.',s:[
+ ['Stop and sit down','On the ground, knees bent, back against something.'],
+ ['Call 112 now','Also if you are not sure. They do not drive themselves.'],
+ ['Aspirin','300 mg, if you have any and they are not allergic to it.'],
+ ['Their own heart medicine','If a doctor gave them one for this, they take it.'],
+ ['Watch the breathing','If it stops, push on the chest.','breath']],src:['nhsheart']},
+{id:'allergy',b:'Allergy, face swells',t:'Allergy: swelling, trouble breathing',s:[
+ ['Use the pen now','If they carry an adrenaline pen: into the outer thigh.'],
+ ['Call 112','Say “anaphylaxis”.'],
+ ['Lie down, legs up','Hard to breathe? Sit up, slowly. No standing and no walking, also if they feel better.'],
+ ['No better after 5 minutes?','A second pen, if there is one.'],
+ ['They stop breathing?','Push on the chest.','breath']],src:['ana']},
+{id:'fall',b:'Bad fall, hit head',t:'A bad fall or a hit on the head',s:[
+ ['Do not move them','And do not let them get up, unless the place itself is dangerous.'],
+ ['Call 112','Say how high the fall was.'],
+ ['Hold the head still','Kneel behind it, one hand on each side. Head, neck and back in one line.'],
+ ['Keep them warm','Cover them, block the wind, talk to them. Nothing to eat or drink.'],
+ ['They vomit?','Roll head, neck and body together onto the side, as one piece.']],
+ x:[['Only a bump?','Call if they passed out, get sleepy or confused, vomit, see or talk strangely, or have a fit. None of that: rest, and not alone tonight.']],src:['sjaspine','head']},
+{id:'broken',b:'Broken bone',t:'Broken bone, can not walk',s:[
+ ['Leave it as it lies','Do not straighten it and do not stand on it.'],
+ ['Pad both sides','Jacket, mat or poles. Tie above and below, snug, not tight.'],
+ ['Look at the fingers or toes','They must stay warm and pink. White, cold or numb: loosen it.'],
+ ['Call 112','If it looks bent, the bone shows, or they can not take four steps.'],
+ ['Fight the cold','Something thick below, everything warm on top.']],
+ x:[['The bone shows?','Cover it with a clean, damp cloth. If it bleeds, press around it, never on it.']],have:1,src:['bone']},
+{id:'bite',b:'Snake bite',t:'Snake bite',s:[
+ ['Away from the snake','A few steps. Do not chase it or catch it.'],
+ ['Call 112','Say what time it happened, and ask where to go.'],
+ ['Keep still','The bitten arm or leg too.'],
+ ['Rings, watch and shoes off','Before it swells.'],
+ ['To a hospital, now','Also if it looks small.']],
+ no:'No tourniquet, no cutting, no sucking, no ice, no alcohol.',les:'aid.3',src:[]},
+{id:'burn',b:'Burn',t:'Burn',s:[
+ ['Cool water, 20 minutes','Running, or poured over it. Not ice.'],
+ ['Rings and clothes off','Only what comes off easily. Leave what sticks.'],
+ ['Cover it','Lay cling film or a clean plastic bag on top. Do not wrap it around.'],
+ ['Call 112','If it is big or deep, on the face or between the legs, or from electricity or chemicals.']],
+ no:'No butter, no cream, no toothpaste. Do not pop blisters.',src:['burnsk']},
+{id:'cold',b:'Very cold',t:'Very cold, shivering',s:[
+ ['Out of the wind','Something thick below them first: the ground takes the heat.'],
+ ['Wet clothes off, dry ones on','Cover the head. Sleeping bag, foil blanket, every jacket.'],
+ ['Fully awake?','A warm drink and something sweet. Keep them talking.'],
+ ['Confused, sleepy, or no longer shivering?','That is worse, not better. Call 112 now.']],
+ no:'No rubbing, no hot bath, no alcohol. Do not leave them alone.',src:['nhsc']},
+{id:'heat',b:'Too hot, dizzy',t:'Too hot, dizzy',s:[
+ ['Shade, lie down','Extra clothes off.'],
+ ['Water on the skin','All over, and fan it. Wet cloths on the neck and armpits.'],
+ ['Clear in the head?','Water to drink, in sips.'],
+ ['Confused, fainting, or a fit?','That is heat stroke. Call 112 and keep cooling.'],
+ ['Not better in 30 minutes?','Call 112.']],
+ no:'Nothing to drink while they are confused or asleep.',src:['nhsh']},
+{id:'poison',b:'Ate something bad',t:'Ate something bad',po:1,s:[
+ ['Call the poison line','Also if they still feel fine.'],
+ ['Keep a piece, or take a photo','Leaf, fruit or mushroom.'],
+ ['Tell them','What, how much, and what time.'],
+ ['Passed out, a fit, or hard to breathe?','Call 112.']],
+ no:'Do not make them vomit, unless the poison line tells you to.',les:'aid.4',src:['mlppois']}];
 const LESSONS=[
 {id:'fire',ico:'fire',t:'Fire',sub:'Even when it is wet and dark',law:'All fires are banned in the park. Practice at home or in a legal fire pit. In the wild this is for an emergency where cold could kill you.',steps:[
  ['Pick the spot','Bare soil or rock, out of the wind, 3 m from anything that burns. Clear leaves down to the dirt. Never under branches, never on dry grass, never in strong wind.'],
@@ -119,12 +207,23 @@ const LESSONS=[
 {id:'aid',ico:'heart',t:'First aid',sub:'The few things that matter',steps:[
  ['112','Free, any phone, all of Europe. It can use any network in range, even if yours has none. Say: where (coordinates), what happened, how many people, injuries, weather.'],
  ['Shivering, clumsy, mumbling: hypothermia','Get out of the wind. Wet clothes off, dry layers on, head covered, insulate below. If fully awake: a warm drink and something sweet. Do not rub arms or legs, no alcohol, no hot bath. Drowsy or no longer shivering means 112 now.'],
- ['Heavy bleeding','Press hard and straight on the wound with a clean cloth. Do not lift it to look. Add more on top. Keep pressing and call 112.'],
+ ['Heavy bleeding','Press hard and straight on the wound with a clean cloth, or your hand. Do not lift it to look. Add more on top. Keep pressing and call 112. An arm or a leg that does not stop: a tourniquet 5 to 7 cm above the wound, not on a joint, very tight. Write down the time and do not loosen it. Something stuck in it stays in: press around it.'],
  ['Viper bite','Move away from the snake. Stay calm and still. Take off rings and tight things. Keep the limb still. Call 112. No tourniquet, no cutting, no sucking. Do not chase the snake.'],
  ['Ate something bad','Do not make yourself vomit. Keep a piece or a photo of the plant. Call the poison line, 915 620 420, open 24 hours, or 112 if you feel sick.'],
  ['Too hot','Shade, lie down, cool the skin with water and fan it, drink. Not better in 30 minutes, confused, or hot with no sweat means 112.'],
  ['Lightning','Get off the ridge. Away from single trees and metal. In a wood, stay near the lower trees. Wait 30 minutes after the last thunder.'],
- ['Twisted ankle','Boot stays on if you still have to walk. Tighten it, use a pole, go slowly. If you cannot take four steps, treat it as broken: stay and call.']],
+ ['Twisted ankle','Boot stays on if you still have to walk. Tighten it, use a pole, go slowly. If you cannot take four steps, treat it as broken: stay and call.'],
+ ['Not breathing','Shout, shake the shoulders, and watch the chest for 10 seconds. Gasping now and then is not breathing. Call 112, phone on speaker. On their back on hard ground, heel of one hand in the middle of the chest, the other on top. Push 5 to 6 cm deep, 100 to 120 times a minute, and let the chest come back up. Do not stop until help takes over or they breathe. Out of the water: five breaths first.'],
+ ['Breathing, but does not wake up','Roll them onto their side, top knee bent, head back a little, so the mouth can drain. Call 112 and keep watching the chest. After a bad fall: leave them as they are and hold the head still.'],
+ ['Choking','Can they cough? Let them cough. No air and no voice: bend them forward and hit five times, hard, between the shoulder blades. Still stuck: from behind, fist just above the belly button, pull in and up five times. Then call 112 and go on, five and five. If they pass out, push on the chest. No belly pulls on a baby or a pregnant woman.'],
+ ['A bad fall or a hit on the head','Do not move them, unless the place itself is dangerous. Call 112. Kneel behind the head and hold it still with both hands, in line with the back. Keep them warm. If it was only a bump: call if they passed out, vomit again and again, get sleepy or confused, see or talk strangely, or have a fit.'],
+ ['Burn','Cool water for 20 minutes, not ice. Rings and loose clothes off, never what sticks. Lay cling film or a clean plastic bag on top. No butter, no cream, do not pop blisters. Big, deep, on the face or between the legs: 112.'],
+ ['Allergy: swelling and trouble breathing','If they carry an adrenaline pen, use it now, in the outer thigh. Call 112 and say “anaphylaxis”. Lie down with the legs up, or sit up slowly if breathing is hard. No standing, no walking. No better after 5 minutes: a second pen.'],
+ ['Chest pain','Tight or squeezing, going to the arm, neck or jaw, with sweat or short breath. Sit on the ground, knees bent, back against something. Call 112, also if you are not sure. Aspirin, 300 mg, if there is any and they are not allergic to it.'],
+ ['Broken bone','Leave it as it lies and do not straighten it. Pad it on both sides with a jacket, a mat or poles, and tie above and below, not too tight. Fingers and toes must stay warm and pink. Bone out: cover it with a clean damp cloth and call 112.'],
+ ['Tick','Fine tweezers, close to the skin. Pull straight up, slowly, and do not twist. Clean the spot and write down the date. A round rash that grows, or a fever in the next weeks: tell a doctor.'],
+ ['Blister','Act when the spot feels hot, before there is a blister. Stop, dry the skin, and put tape on it, flat. Already a blister? Do not pop it. Put something soft on it first, then the tape.']],
+ ord:[['Seconds count',[0,8,9,2,10,14,13]],['Serious',[11,15,3,12,1,5,4,6]],['Small, and worth knowing',[7,16,17]]],srcs:['sjacpr','sjadrown','sjableed','sjaspine','sjachoke','burnsk','ana','head','nhsheart','nhsh','tick','nhsblist'],
  quiz:[['Someone is very cold and drowsy. You…',['Rub their legs','Give them brandy','Insulate them and call 112'],2],['Viper bite?',['Stay still, call 112','Tourniquet','Suck out the poison'],0],['After the last thunder, wait…',['5 minutes','30 minutes','2 hours'],1]],src:'nhsc'},
 {id:'food',ico:'berry',t:'Wild food, honestly',sub:'What is worth it and what is not',law:'In the park, picking fruit and mushrooms is for the land owners. In the reserve zone nobody picks anything. Look, learn, photograph. Eat what you carried.',steps:[
  ['Food is not your emergency','A healthy adult can go many days without food. Cold can kill in hours and thirst in days. Do not take risks for calories on day one.'],
