@@ -1,5 +1,6 @@
 // Things he can say in a talk: replies out of written conversations that also fit other messages than the one they were written for.
 // Some rows only point to a page of the book (the fourth field), for ways to ask that the page did not know.
+// The fifth field is the page a short reply belongs to: the talk stays on that page, so the next "and how thick?" still has something to hold on to.
 // They hold no facts that could hurt anybody. The nearest ones go to the judge together with the pages of the book, and only what fits is said.
 const BNK={d:null,p:null,off:false};
 const BKST=new Set('the a an is are to of and in it i you we my me for do does can on what how with that this be if at so was have has not no or but there un una el la los las de que y en es se lo me mi con por para si como al del le te su hay son esta estan tu ya o am im its did they he she them when why which will just get got some any one from out up about than then too mas muy cuando porque pero cual donde eso esto ese yo'.split(' ')),bkStem=w=>(w.length>4?w.replace(/(?:ing|ed|es|s|ando|iendo|ado|ido|ar|er|ir|as|os|a|o|e)$/,''):w).slice(0,6),bkTok=t=>[...new Set(t.split(' ').filter(w=>w.length>1&&!BKST.has(w)).map(bkStem))];
@@ -14,7 +15,7 @@ function bkFit(D,v,n){const R=new Float32Array(D.A).fill(-1),v1=bkMap(D,v),{q,y,
 // the replies that fit best, for the message alone and together with the one before it
 async function bkTop(t,m=6){const D=await bkLoad();if(!D)return[];const es=chatLg()==='es'?1:0,n=dpN(t),F=bkFit(D,await embed(n),n),p=TS.jgQ&&n.split(' ').length<=7?dpN(TS.jgQ+' '+t):'',H=p?bkFit(D,await embed(p),p):null,R=[];
  for(let x=0;x<D.A;x++){const a=D.a[x];if(a[0]!==es&&!a[3]||a[2]&&a[2]!==AR.id||TS.bk?.[x]!==undefined||a[3]&&(!iv(a[3])||TS.turn-(TS.fullAt?.[a[3]]??-99)<=6))continue;const s=H?Math.max(F[x],H[x]-.08):F[x];if(s>.55)R.push([x,s])}
- return R.sort((x,y)=>y[1]-x[1]).slice(0,m).map(([i,s])=>({k:'b',i,id:a3(D,i),to:D.a[i][3],s,f:[]}))}
+ return R.sort((x,y)=>y[1]-x[1]).slice(0,m).map(([i,s])=>({k:'b',i,id:a3(D,i),to:D.a[i][3],tp:D.a[i][4]||'',s,f:[]}))}
 const a3=(D,i)=>D.a[i][3]||String(i);
 const bkTxt=i=>BNK.d.a[i][1].replace(/\{em\}/g,AR.em);
-function bkSay(i){const x=bkTxt(i);(TS.bk??={})[i]=TS.turn;TS.pend=TS.dec=null;TS.lastI='';const m=coMem();m.q=/\?\s*$/.test(x)?1:0;m.qt=TS.turn;return`<p translate="no">${esc(x)}</p>`}
+function bkSay(i){const x=bkTxt(i);(TS.bk??={})[i]=TS.turn;TS.pend=TS.dec=null;{const p=BNK.d.a[i][4];if(p&&iv(p)){TS.lastI=TS.nowL=p;TS.nowAt=TS.turn}else TS.lastI=''}const m=coMem();m.q=/\?\s*$/.test(x)?1:0;m.qt=TS.turn;return`<p translate="no">${esc(x)}</p>`}

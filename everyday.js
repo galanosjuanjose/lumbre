@@ -1,10 +1,10 @@
 // Everyday talk: what can you do, is there a bear here, is it free, what day is it. Also: what "it" and "there" mean after an answer.
-const XT={'!retour':['tour',''],'!pack':['pack',''],'!hurt':['ti','q_hurt'],'!aid':['go','learn'],'!map':['go','map'],'!id':['go','ident'],'!fire':['tg','fire'],'!set':['set',''],'!learn':['go','learn']};
+const XT={'!retour':['tour',''],'!pack':['pack',''],'!hurt':['ti','q_hurt'],'!aid':['go','learn'],'!map':['go','map'],'!id':['go','ident'],'!fire':['tg','fire'],'!set':['set',''],'!learn':['go','learn'],'!tale':['tale','next']};
 ACT.gotab=t=>go(t);
 const chipX=([t,,k])=>{const x=XT[k];return x?chipq(t,x[0]==='go'?'gotab':x[0],x[1]):k==='sound'?chipq(t,'sound',''):iv(k)?chipq(t,'ti',k):''},chips=L=>`<div class="wrap">${L.map(chipX).join('')}</div>`;
 const EP=(p,n)=>p.find(x=>x[0].test(n));// first rule that fits
 // ---------- the menu: what he can talk about, as things to tap
-const MENU=[['Sleeping outside',[['It is my first time','','q_first'],['Where can I camp near here?','','q_camps'],['Set up a tent','','q_pitch']]],['Water and fire',[['Is stream water safe?','','safewater'],['Light a campfire','','fire'],['How much water do I need?','','q_water']]],['What is out here',[['Are there snakes here?','','snakes'],['What’s that sound?','','sound'],['What plants can I eat here?','','q_edible']]],['If something goes wrong',[['I am lost','','lost'],['I got hurt','','q_hurt'],['I am cold','','cold']]]];
+const MENU=[['Sleeping outside',[['It is my first time','','q_first'],['Where can I camp near here?','','q_camps'],['Set up a tent','','q_pitch']]],['Water and fire',[['Is stream water safe?','','safewater'],['Light a campfire','','fire'],['How much water do I need?','','q_water']]],['What is out here',[['Are there snakes here?','','snakes'],['What’s that sound?','','sound'],['What plants can I eat here?','','q_edible']]],['If something goes wrong',[['I am lost','','lost'],['I got hurt','','q_hurt'],['I am cold','','cold']]],['By the fire',[['A campfire story','','!tale'],['A riddle','','riddle']]]];
 FN.menu=()=>MENU.map(([h,L])=>`<p class="mu sm" style="margin-top:10px">${h}</p>${chips(L)}`).join('')+`<p class="mu sm" style="margin-top:10px">Or write it your way, in English or Spanish.</p>`;
 const START=[['What can I ask you?','','q_menu'],['Where can I camp near here?','','q_camps'],['It is my first time','','q_first'],['Teach me something','','q_fact']];
 // "that is not what I asked": the next best readings of the question before

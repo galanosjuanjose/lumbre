@@ -17,7 +17,7 @@ Books and web pages named as sources: only facts were used, in new words. No tex
 Photo model (ai/bioclip_q.onnx): BioCLIP, Imageomics Institute, converted and made smaller. License below.
 Sound model (ai/perch_q.onnx): Google Perch v2, Apache 2.0, converted and made smaller. License below.
 Language model (ai/talk_q.onnx): sentence-transformers paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0, cut down and made smaller. License below.
-Judge and danger reader (ai/judge_q.onnx): cross-encoder mmarco-mMiniLMv2-L12-H384-v1, Apache 2.0, cut down, trained further for this app and made smaller. License below.
+Judge and danger reader (ai/judge5_q.onnx, and the older ai/judge_q.onnx): cross-encoder mmarco-mMiniLMv2-L12-H384-v1, Apache 2.0, cut down, trained further for this app and made smaller. License below.
 Runtime (ai/ort*): ONNX Runtime, Microsoft, MIT. License below.
 Fonts: Atkinson Hyperlegible (Braille Institute) and Pixelify Sans, SIL Open Font License 1.1. Licenses below.
 
